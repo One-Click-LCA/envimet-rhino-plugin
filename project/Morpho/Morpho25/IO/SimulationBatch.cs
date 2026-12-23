@@ -47,16 +47,17 @@ namespace Morpho25.IO
 
             string path = Path.Combine(simx.MainSettings
                 .Inx.Workspace.ProjectFolder, simulationName + ".bat");
-            string unit = Path.GetPathRoot(envimet);
-            unit = Path.GetPathRoot(envimet).Remove(unit.Length - 1);
+            // a backslash before the closing quote would escape it
+            string workspace = simx.MainSettings.Inx.Workspace.WorkspaceFolder.TrimEnd('\\');
 
             string batch = $"@echo off\n" +
-            $"cd {unit}\n" +
-            $"cd {envimet}\n" +
-            $"if errorlevel 1 goto :failed\n" +
-            $"\"{envimet}\\envicore_console.exe\" \"{simx.MainSettings.Inx.Workspace.WorkspaceFolder}\" \"{project}\" \"{simulationName}\"\n" +
-            $": failed\n" +
-            $"echo If Envimet is not in default unit 'C:\' connect installation folder.\n" +
+            $"cd /d \"{envimet}\"\n" +
+            $"if errorlevel 1 goto failed\n" +
+            $"\"{envimet}\\envicore_console.exe\" -workspace=\"{workspace}\" -project=\"{project}\" -simx=\"{simulationName}\"\n" +
+            $"goto end\n" +
+            $":failed\n" +
+            $"echo Directory not found! If Envimet is not in default unit 'C:\\' connect installation folder.\n" +
+            $":end\n" +
             $"pause\n";
 
             //string[] contentOfBatch = { String.Format(batch, unit, envimet, project, simulationName) };

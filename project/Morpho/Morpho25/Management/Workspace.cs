@@ -224,7 +224,10 @@ namespace Morpho25.Management
             if (!Directory.Exists(targetFolder))
                 Directory.CreateDirectory(targetFolder);
 
-            WriteUserSettings(targetFile);
+            // The settings of ENVI-met belong to the user: they are only created, never replaced.
+            // A simulation gets its workspace from the command line (SimulationBatch).
+            if (!File.Exists(targetFile))
+                WriteUserSettings(targetFile);
         }
 
         private void WriteUserSettings(string userSettingsAbsPath)
