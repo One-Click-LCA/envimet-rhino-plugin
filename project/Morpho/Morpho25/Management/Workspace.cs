@@ -21,7 +21,7 @@ namespace Morpho25.Management
         /// <summary>
         /// Default envimet folder.
         /// </summary>
-        public const string DEFAULT_FOLDER = "ENVImet6";
+        public const string DEFAULT_FOLDER = "ENVImet7";
         #region System details
         private const string VERSION = "7174219";
         private const string ENCRIPTION_LEVEL = "5194660";
